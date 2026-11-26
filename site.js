@@ -1,4 +1,4 @@
-// BFD Analytics - Interactive Scripts & Backdrop Preview
+// BFD Analytics - Interactive Scripts (Lexedge Layout)
 
 // 1. Mobile Header Navigation Toggle
 const b = document.querySelector('.burger'), n = document.getElementById('nv');
@@ -47,60 +47,3 @@ const sel = document.getElementById('ft');
 document.querySelectorAll('[data-interest]').forEach(a => a.addEventListener('click', () => {
   if (sel) sel.value = a.dataset.interest;
 }));
-
-// ==========================================================================
-// 4. FLOATING BACKDROP PREVIEW SWITCHER (Warm Beige, Soft Gray, Crisp White)
-// ==========================================================================
-(function() {
-  const defaultTheme = 'warm-beige';
-  const validThemes = ['warm-beige', 'soft-gray', 'crisp-white'];
-
-  function getStoredTheme() {
-    try {
-      const stored = localStorage.getItem('bfd-backdrop-theme');
-      return validThemes.includes(stored) ? stored : defaultTheme;
-    } catch (e) {
-      return defaultTheme;
-    }
-  }
-
-  function setBackdropTheme(theme) {
-    if (!validThemes.includes(theme)) theme = defaultTheme;
-    document.documentElement.setAttribute('data-theme', theme);
-    if (document.body) {
-      document.body.setAttribute('data-theme', theme);
-    }
-    try {
-      localStorage.setItem('bfd-backdrop-theme', theme);
-    } catch (e) {}
-
-    // Update active button state in the floating switcher
-    document.querySelectorAll('.tsp-btn').forEach(btn => {
-      const isMatch = btn.getAttribute('data-theme-target') === theme;
-      btn.classList.toggle('active', isMatch);
-      btn.setAttribute('aria-checked', isMatch ? 'true' : 'false');
-    });
-  }
-
-  // Apply initially
-  const currentTheme = getStoredTheme();
-  setBackdropTheme(currentTheme);
-
-  // Setup click listeners when DOM is loaded
-  function initSwitcher() {
-    document.querySelectorAll('.tsp-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const targetTheme = btn.getAttribute('data-theme-target');
-        if (targetTheme) {
-          setBackdropTheme(targetTheme);
-        }
-      });
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initSwitcher);
-  } else {
-    initSwitcher();
-  }
-})();
