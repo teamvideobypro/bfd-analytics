@@ -1,4 +1,6 @@
-// Stand-ins for Squarespace built-ins: mobile header menu (closes after a tap), and the demo (Accordion block + images).
+// BFD Analytics - Interactive Scripts & Backdrop Preview
+
+// 1. Mobile Header Navigation Toggle
 const b = document.querySelector('.burger'), n = document.getElementById('nv');
 if (b && n) {
   b.onclick = () => {
@@ -11,26 +13,43 @@ if (b && n) {
   }));
 }
 
+// 2. Interactive Demo Accordion & Sticky Preview Sync
+const activeImg = document.getElementById('demoActiveImg');
+const activeCap = document.getElementById('demoActiveCaption');
+
 document.querySelectorAll('.qi > button').forEach(btn => btn.addEventListener('click', () => {
-  const qi = btn.parentElement, wide = matchMedia('(min-width:901px)').matches, was = qi.classList.contains('on');
+  const qi = btn.parentElement;
+  const wide = matchMedia('(min-width: 901px)').matches;
+  const was = qi.classList.contains('on');
+  
   document.querySelectorAll('.qi').forEach(x => {
     x.classList.remove('on');
     x.firstElementChild.setAttribute('aria-expanded', 'false');
   });
+  
   if (wide || !was) {
     qi.classList.add('on');
     btn.setAttribute('aria-expanded', 'true');
+    
+    // Sync with Desktop Sticky Preview Card
+    const fig = qi.querySelector('figure');
+    if (fig && activeImg && activeCap) {
+      const img = fig.querySelector('img');
+      const cap = fig.querySelector('figcaption');
+      if (img) activeImg.src = img.getAttribute('src');
+      if (cap) activeCap.innerHTML = cap.innerHTML;
+    }
   }
 }));
 
-// Offer buttons preselect the form's "I'm interested in" field
+// 3. Offer buttons preselect the form's "I'm interested in" field
 const sel = document.getElementById('ft');
 document.querySelectorAll('[data-interest]').forEach(a => a.addEventListener('click', () => {
   if (sel) sel.value = a.dataset.interest;
 }));
 
 // ==========================================================================
-// FLOATING BACKDROP PREVIEW SWITCHER (Warm Beige, Soft Gray, Crisp White)
+// 4. FLOATING BACKDROP PREVIEW SWITCHER (Warm Beige, Soft Gray, Crisp White)
 // ==========================================================================
 (function() {
   const defaultTheme = 'warm-beige';
@@ -55,7 +74,7 @@ document.querySelectorAll('[data-interest]').forEach(a => a.addEventListener('cl
       localStorage.setItem('bfd-backdrop-theme', theme);
     } catch (e) {}
 
-    // Update active button state
+    // Update active button state in the floating switcher
     document.querySelectorAll('.tsp-btn').forEach(btn => {
       const isMatch = btn.getAttribute('data-theme-target') === theme;
       btn.classList.toggle('active', isMatch);
@@ -63,7 +82,7 @@ document.querySelectorAll('[data-interest]').forEach(a => a.addEventListener('cl
     });
   }
 
-  // Apply initially as early as possible
+  // Apply initially
   const currentTheme = getStoredTheme();
   setBackdropTheme(currentTheme);
 
