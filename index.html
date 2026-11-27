@@ -66,7 +66,7 @@
     
     <div class="hero-media-wrap">
       <div class="hero-photo-card">
-        <img src="img/consultation-hero.jpg" alt="Physician practice leadership consultation and financial analytics review" class="hero-consult-img" width="1200" height="800">
+        <img src="img/henry-hero.jpg" alt="Henry, a black and white Bernese mix in a lilac coat, sitting in the snow" class="hero-consult-img" style="object-position: center 25%;" width="1100" height="1375">
         <!-- Floating Dog Badge Card -->
         <div class="hero-dog-card">
           <div class="dog-thumb">
@@ -159,11 +159,34 @@
     <div class="bento-container">
       <div class="bento-media-card">
         <div class="bento-media-header">
-          <span class="bento-tag">From Data View rows to a KPI you can click into</span>
-          <span class="bento-subtag">Illustrative sample data, not client data</span>
+          <span class="bento-tag">Key KPIs: Use your athenahealth data to generate key KPIs</span>
+          <span class="bento-subtag">Simulated practice · July 2026</span>
         </div>
-        <div class="gif-container">
-          <img src="img/bfd-data-to-insight.gif" alt="Animation: transaction rows from Data View are organized into a denials KPI chart, then drilled down by payer. Illustrative sample data." width="800" height="520">
+        <div class="kpi-tiles-grid">
+          <div class="kpi-tile">
+            <span class="kpi-label">Visits per provider</span>
+            <span class="kpi-value">146</span>
+            <span class="kpi-meta">July 2026 · Jan–Jun average 135</span>
+            <span class="kpi-note">67 billing providers each month</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Work RVUs per provider</span>
+            <span class="kpi-value">263</span>
+            <span class="kpi-meta">July 2026 · Jan–Jun average 243</span>
+            <span class="kpi-note">Work RVUs / billing providers</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Net collection rate</span>
+            <span class="kpi-value">87.5%</span>
+            <span class="kpi-meta">July 2026 · Jan–Jun average 87.1%</span>
+            <span class="kpi-note kpi-alert">March: credentialing denials</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Days in A/R</span>
+            <span class="kpi-value">43.8</span>
+            <span class="kpi-meta">July 2026 · Jan–Jun average 41.4</span>
+            <span class="kpi-note kpi-alert">June low, July high: surgery charges posted late</span>
+          </div>
         </div>
         <div class="bento-footer-row">
           <div class="bento-pill">18 years at athenahealth</div>
@@ -205,13 +228,17 @@
           <div class="plan-sub">Fixed price · includes up to 5 hours of consulting</div>
         </div>
         <div class="plan-desc">
-          <p>A defined set of queries for a common reporting question, written for your athenahealth Data View and handed over documented. The consulting hours cover setup, adjustments and reading the results with your team.</p>
-          <p>I list what each package covers here and send the details directly. There’s no “buy now” button: reach out, and we’ll talk it through on Zoom first.</p>
+          <p>Three query packages run directly against athenahealth Data View, handed over documented with up to 5 hours of consulting for setup and reading results:</p>
+          <ul class="pkg-list">
+            <li><strong>Financials:</strong> Charges, payments, adjustments, and net collection rate by service or post month, department, provider, and payer, plus Days in A/R.</li>
+            <li><strong>Supporting KPIs:</strong> Denials, Aged AR, and Charge Lag by service month, department, provider, and payer, plus CPT codes and denial reasons.</li>
+            <li><strong>Patient panel:</strong> Rolling 18-month unique patients by supervising provider (or custom window length).</li>
+          </ul>
         </div>
         <div class="plan-meta">
           <div class="ph-box">
-            <span class="ph-label">Package list and fixed price</span>
-            <span class="ph-status">To come from Dorrie</span>
+            <span class="ph-label">Every chart in the case study comes from these packages</span>
+            <span class="ph-status">Fixed-price scope shared after our introductory Zoom call</span>
           </div>
           <a class="btn-pricing" href="#contact" data-interest="package">Ask about a package</a>
         </div>
@@ -221,16 +248,17 @@
       <div class="pricing-card featured" id="custom-queries">
         <div class="featured-badge">Tailored Scope</div>
         <div class="card-top">
-          <h3 class="plan-name">Custom queries</h3>
-          <div class="plan-sub">Scoped to your question</div>
+          <h3 class="plan-name">Design your own</h3>
+          <div class="plan-sub">Custom queries · scoped to your question</div>
         </div>
         <div class="plan-desc">
-          <p>Reporting built around a question no package covers: metrics with clear definitions and drilldowns by the layers that matter to your organization. You get a written proposal with pricing and time frames before any work starts.</p>
+          <p>Don’t see the metrics you’re looking for? Request a custom query package built around your specific reporting needs: metrics with clear definitions and drilldowns by the layers that matter to your organization.</p>
+          <p>You get a written proposal with pricing and time frames before any work starts.</p>
         </div>
         <div class="plan-meta">
           <div class="ph-box">
-            <span class="ph-label">Pricing</span>
-            <span class="ph-status">To be confirmed by Dorrie</span>
+            <span class="ph-label">Written proposal before work starts</span>
+            <span class="ph-status">Scoped to your Data View tables and reporting timeline</span>
           </div>
           <a class="btn-pricing primary" href="#contact" data-interest="custom">Talk about a custom package</a>
         </div>
@@ -247,8 +275,8 @@
         </div>
         <div class="plan-meta">
           <div class="ph-box">
-            <span class="ph-label">Retainer pricing</span>
-            <span class="ph-status">To be confirmed by Dorrie</span>
+            <span class="ph-label">Ongoing monthly partnership</span>
+            <span class="ph-status">Custom retainer scoped to your team’s reporting cadence</span>
           </div>
           <a class="btn-pricing" href="#contact" data-interest="retainer">Ask about a retainer</a>
         </div>
@@ -301,8 +329,8 @@
             <span class="q-arrow">&#9656;</span>
           </button>
           <figure id="q01" class="q-figure">
-            <img src="img/demo/q01.png" alt="Illustrative sample chart answering: Why did collections drop this month? Collections tracked against charges, so you can see whether the drop started upstream. Sample data, not client data." width="1200" height="760">
-            <figcaption><strong>Collections tracked against charges, so you can see whether the drop started upstream.</strong> Illustrative sample data, not client data.</figcaption>
+            <img src="img/demo/q01.png" alt="Illustrative sample chart answering: Why did collections drop this month? Two views of the same money: service date vs. post date. Sample data, not client data." width="1200" height="760">
+            <figcaption><strong>Two views of the same money (service date vs. post date):</strong> by date of service, July looks strong ($3.48M charged, $1.75M collected); by date posted, June charges ($2.54M) and July payments ($1.52M) both dip. Illustrative sample data, not client data.</figcaption>
           </figure>
         </div>
 
@@ -424,12 +452,12 @@
           <div class="preview-img-wrap">
             <img id="demoActiveImg" src="img/demo/q01.png" alt="Active Question Chart Preview" width="1200" height="760">
           </div>
-          <p id="demoActiveCaption" class="preview-caption">Collections tracked against charges, so you can see whether the drop started upstream. Illustrative sample data, not client data.</p>
+          <p id="demoActiveCaption" class="preview-caption"><strong>Two views of the same money (service date vs. post date):</strong> by date of service, July looks strong ($3.48M charged, $1.75M collected); by date posted, June charges ($2.54M) and July payments ($1.52M) both dip. Illustrative sample data, not client data.</p>
         </div>
       </div>
     </div>
 
-    <p class="demo-note">All charts use illustrative sample data, not client data. Final questions and visuals to be confirmed with Dorrie.</p>
+    <p class="demo-note">All charts use illustrative sample data, not client data.</p>
   </div>
 </section>
 
@@ -438,10 +466,10 @@
   <div class="w">
     <div class="case-study-card">
       <div class="case-media-side">
-        <img src="img/consultation-meeting.jpg" alt="Physician group financial leadership meeting" class="case-img" width="1000" height="667">
+        <img src="img/case-study-drilldown.png" alt="Lakeshore Surgery Center drill-down chart showing Dr. Kai Rourke's 17.2% March net collection rate and 76 credentialing denials for CPT 29881" class="case-img" width="1000" height="820">
         <div class="case-ph-box">
-          <span class="case-ph-title">Client story and before-and-after visuals</span>
-          <span class="case-ph-sub">To come from Dorrie, with client data removed</span>
+          <span class="case-ph-title">Lakeshore Surgery Center Drill-Down (Slides 5–9)</span>
+          <span class="case-ph-sub">Simulated data: Dr. Kai Rourke’s 17.2% March rate &amp; 76 CPT 29881 credentialing denials</span>
         </div>
       </div>
       
@@ -450,27 +478,27 @@
           <span class="badge-dot"></span>
           <span>Case Study</span>
         </div>
-        <h2 class="case-heading">A real project, shared with the client’s permission</h2>
-        <p class="case-lead">The question, what I built and what changed.</p>
+        <h2 class="case-heading">An illustrative example on simulated data.</h2>
+        <p class="case-lead">Lakeshore’s revenue cycle, January to July 2026: three movements in practice totals, each traced to a single root cause.</p>
         
         <article class="study-details">
-          <p class="study-title">[Case study title, from Dorrie]</p>
+          <p class="study-title">Executive Summary &amp; Drill-Downs (Slides 4–9)</p>
           <dl class="study-dl">
             <div>
-              <dt>The practice</dt>
-              <dd>Specialty and size of the group (name can stay private)</dd>
+              <dt>Summary (Slide 4)</dt>
+              <dd>83.6% March net collection rate (vs. 87.8% avg); -$359k July payments vs. May ($1.52M vs. $1.88M); +$954k Jan–Jul charges YoY ($22.82M vs. $21.87M).</dd>
             </div>
             <div>
-              <dt>The question</dt>
-              <dd>What the CFO or team couldn’t see in their standard reports</dd>
+              <dt>Practice &amp; Dept (Slides 5–6)</dt>
+              <dd>March non-contractual write-offs hit $316k (vs. $212k–$244k). Drilling by department isolated the drop to Surgery Center (POS 24) at 69.7%, while other departments held at 84%–92%.</dd>
             </div>
             <div>
-              <dt>What I built</dt>
-              <dd>The queries, tables, dashboards or monitoring delivered in Data View</dd>
+              <dt>Provider Drill (Slide 7)</dt>
+              <dd>Within the Surgery Center, Dr. Kai Rourke collected 17.2% in March (93.4% Feb, 91.9% Apr), while the other three surgeons in the same building collected normally.</dd>
             </div>
             <div>
-              <dt>What changed</dt>
-              <dd>The result, in the client’s own figures, if they agree to share them</dd>
+              <dt>Denial &amp; CPT (Slides 8–9)</dt>
+              <dd>76 of Dr. Rourke’s 77 claims for CPT 29881 (knee arthroscopy) were denied for credentialing (CO-B7 / CO-8) across 10 payers ($141k denied) due to lapsed enrollment on date of service.</dd>
             </div>
           </dl>
         </article>
@@ -564,10 +592,7 @@
 <!-- Dual Action Consultation Banner -->
 <section class="sec action-banner-sec">
   <div class="w">
-    <div class="action-banner-card">
-      <div class="banner-media">
-        <img src="img/consultation-advisor.jpg" alt="Healthcare financial advisor consultation" width="800" height="533">
-      </div>
+    <div class="action-banner-card no-media">
       <div class="banner-content">
         <div class="eyebrow-badge">
           <span class="badge-dot"></span>
@@ -629,8 +654,8 @@
             <h3 class="calendly-title">Prefer to pick a time?</h3>
             <p class="calendly-desc">Optional: book a quick call directly on my calendar.</p>
             <div class="cal-embed-placeholder">
-              <span class="cal-badge">Calendly Booking</span>
-              <p>Inline Calendly embed (Squarespace Code block). Dorrie’s Calendly link needed.</p>
+              <span class="cal-badge">Zoom Consultation</span>
+              <p>30-minute introductory call — send a note in the form or email <a href="mailto:info@bfdanalytics.com" style="color: var(--blue-accent); font-weight: 600;">info@bfdanalytics.com</a> to pick a time.</p>
             </div>
           </div>
         </div>
@@ -769,11 +794,11 @@
     <div class="footer-notes" id="notes">
       <div class="fnote-item" id="data-storage">
         <h4 class="fnote-heading">Data storage</h4>
-        <p>Queries are built and run inside your own athenahealth Data View instance, and your data never leaves your environment. <span class="phx">[Full data storage note to come from Dorrie]</span></p>
+        <p>Queries are built and run inside your own athenahealth Data View instance, and your data never leaves your environment.</p>
       </div>
       <div class="fnote-item" id="disclaimer">
         <h4 class="fnote-heading">Disclaimer</h4>
-        <p>Charts on this page use illustrative sample data, not client data. <span class="phx">[Disclaimer text to come from Dorrie]</span></p>
+        <p>Charts and case study figures on this page use illustrative simulated data, not client data.</p>
       </div>
     </div>
 
