@@ -1814,8 +1814,200 @@ h1, h2, h3, h4 {
 }
 
 /* --------------------------------------------------------------------------
-   19. INTERACTIVE CASE STUDY SHOWCASE (Scoped to #case-study)
+   19. INTERACTIVE CASE STUDY SHOWCASE (Scoped to #case-study - Wide Stacked)
    -------------------------------------------------------------------------- */
+.cs-stacked-card {
+  display: flex;
+  flex-direction: column;
+  grid-template-columns: none;
+}
+
+.cs-top-intro {
+  padding: 44px 48px 36px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-card);
+}
+
+.cs-intro-head {
+  max-width: 780px;
+  margin-bottom: 28px;
+}
+
+.cs-dl-4col {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cs-showcase-full {
+  padding: 40px 48px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cs-tabs-wide {
+  gap: 8px;
+}
+
+.cs-tabs-wide .cs-tab {
+  padding: 8px 14px;
+  font-size: 0.8125rem;
+}
+
+.cs-stage-wide {
+  padding: 36px 40px;
+  min-height: 360px;
+}
+
+.cs-kpi-4col {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.cs-kpi-4col .cs-kpi-box {
+  padding: 22px 20px;
+}
+
+.cs-kpi-4col .cs-kpi-val {
+  font-size: 2.125rem;
+  margin: 8px 0;
+}
+
+.cs-summary-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.cs-sum-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cs-sum-card .cs-sum-stat {
+  font-size: 2rem;
+  min-width: auto;
+}
+
+.cs-sum-card strong {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.cs-sum-vs {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--mute);
+}
+
+.cs-sum-card p {
+  font-size: 0.875rem;
+  color: var(--body);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+/* Dedicated Slide 17 Section inside #case-study */
+.cs-slide17-block {
+  padding: 40px 48px 44px;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border-color);
+}
+
+.cs-s17-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.cs-s17-title {
+  font-size: 1.375rem;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.cs-s17-note {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--mute);
+}
+
+.cs-s17-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.cs-s17-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cs-s17-card h4 {
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+
+.cs-s17-card p {
+  font-size: 0.875rem;
+  color: var(--body);
+  line-height: 1.5;
+}
+
+.cs-s17-custom {
+  border-color: var(--blue-tint-border);
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(37, 99, 235, 0.03) 100%);
+}
+
+.cs-s17-cta {
+  margin-top: auto;
+  padding: 10px 16px;
+  font-size: 0.8125rem;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .cs-dl-4col,
+  .cs-kpi-4col,
+  .cs-s17-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cs-summary-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .cs-top-intro,
+  .cs-showcase-full,
+  .cs-slide17-block {
+    padding: 24px 20px;
+  }
+  .cs-stage-wide {
+    padding: 20px 16px;
+  }
+  .cs-dl-4col,
+  .cs-kpi-4col,
+  .cs-s17-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .cs-showcase-left {
   justify-content: flex-start;
   padding: 28px;
