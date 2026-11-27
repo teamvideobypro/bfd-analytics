@@ -574,7 +574,7 @@ h1, h2, h3, h4 {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 28px;
-  align-items: stretch;
+  align-items: center;
 }
 
 .bento-media-card {
@@ -715,7 +715,7 @@ h1, h2, h3, h4 {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 24px;
-  padding: 40px 32px;
+  padding: 32px;
   box-shadow: var(--card-shadow);
   display: flex;
   flex-direction: column;
@@ -726,14 +726,14 @@ h1, h2, h3, h4 {
   font-size: 1.625rem;
   color: var(--ink);
   line-height: 1.25;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .side-card-text {
   font-size: 1.0625rem;
   color: var(--body);
   line-height: 1.65;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 /* --------------------------------------------------------------------------
