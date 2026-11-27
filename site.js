@@ -47,3 +47,36 @@ const sel = document.getElementById('ft');
 document.querySelectorAll('[data-interest]').forEach(a => a.addEventListener('click', () => {
   if (sel) sel.value = a.dataset.interest;
 }));
+
+// 4. Case Study Multi-Slide Showcase (Slides 2-9)
+(function() {
+  const tabs = document.querySelectorAll('.cs-tab');
+  const panels = document.querySelectorAll('.cs-panel');
+  const counter = document.getElementById('csCounter');
+  const prevBtn = document.getElementById('csPrevBtn');
+  const nextBtn = document.getElementById('csNextBtn');
+  if (!tabs.length || !panels.length) return;
+
+  let current = 0;
+  const total = panels.length;
+
+  function showSlide(idx) {
+    current = (idx + total) % total;
+    tabs.forEach((t, i) => {
+      const on = i === current;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach((p, i) => {
+      const on = i === current;
+      p.classList.toggle('active', on);
+      if (on) p.removeAttribute('hidden');
+      else p.setAttribute('hidden', '');
+    });
+    if (counter) counter.textContent = `Slide ${current + 2} of 9`;
+  }
+
+  tabs.forEach((t, i) => t.addEventListener('click', () => showSlide(i)));
+  if (prevBtn) prevBtn.addEventListener('click', () => showSlide(current - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => showSlide(current + 1));
+})();

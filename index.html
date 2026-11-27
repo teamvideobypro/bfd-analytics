@@ -464,15 +464,274 @@
 <!-- Case Study Section (Featured Deep-Dive Card) -->
 <section class="sec case-study-sec" id="case-study">
   <div class="w">
-    <div class="case-study-card">
-      <div class="case-media-side">
-        <img src="img/case-study-drilldown.png" alt="Lakeshore Surgery Center drill-down chart showing Dr. Kai Rourke's 17.2% March net collection rate and 76 credentialing denials for CPT 29881" class="case-img" width="1000" height="820">
-        <div class="case-ph-box">
-          <span class="case-ph-title">Lakeshore Surgery Center Drill-Down (Slides 5–9)</span>
-          <span class="case-ph-sub">Simulated data: Dr. Kai Rourke’s 17.2% March rate &amp; 76 CPT 29881 credentialing denials</span>
+    <div class="case-study-card cs-showcase-card">
+      <!-- Left: Interactive Multi-Slide Chart Showcase (Slides 2-9) -->
+      <div class="case-media-side cs-showcase-left">
+        <div class="cs-controls-top">
+          <div class="cs-nav-group">
+            <button type="button" class="cs-arrow-btn" id="csPrevBtn" aria-label="Previous case study slide">&larr;</button>
+            <span class="cs-counter" id="csCounter">Slide 2 of 9</span>
+            <button type="button" class="cs-arrow-btn" id="csNextBtn" aria-label="Next case study slide">&rarr;</button>
+          </div>
+          <span class="cs-sim-pill">Simulated Practice · Lakeshore</span>
+        </div>
+
+        <div class="cs-tabs" role="tablist" aria-label="Case study slides 2 through 9">
+          <button type="button" class="cs-tab active" role="tab" aria-selected="true" data-cs-slide="0">2 · KPIs</button>
+          <button type="button" class="cs-tab" role="tab" aria-selected="false" data-cs-slide="1">3 · Dates</button>
+          <button type="button" class="cs-tab" role="tab" aria-selected="false" data-cs-slide="2">4 · Summary</button>
+          <button type="button" class="cs-tab" role="tab" aria-selected="false" data-cs-slide="3">5 · Practice</button>
+          <button type="button" class="cs-tab" role="tab" aria-selected="false" data-cs-slide="4">6 · Dept</button>
+          <button type="button" class="cs-tab" role="tab" aria-selected="false" data-cs-slide="5">7 · Provider</button>
+          <button type="button" class="cs-tab" role="tab" aria-selected="false" data-cs-slide="6">8 · Denials</button>
+          <button type="button" class="cs-tab" role="tab" aria-selected="false" data-cs-slide="7">9 · CPT/Payer</button>
+        </div>
+
+        <div class="cs-stage">
+          <!-- Slide 2: Key KPIs -->
+          <div class="cs-panel active" data-cs-panel="0" role="tabpanel">
+            <div class="cs-panel-head">
+              <span class="cs-slide-kicker">Slide 2 · Key KPIs</span>
+              <h3 class="cs-panel-title">Use your athenahealth data to generate key KPIs</h3>
+            </div>
+            <div class="cs-kpi-grid">
+              <div class="cs-kpi-box">
+                <span class="cs-kpi-lbl">Visits per provider</span>
+                <span class="cs-kpi-val">146</span>
+                <span class="cs-kpi-sub">July 2026 · Jan–Jun avg: 135</span>
+                <span class="cs-kpi-note">67 billing providers/month</span>
+              </div>
+              <div class="cs-kpi-box">
+                <span class="cs-kpi-lbl">Work RVUs per provider</span>
+                <span class="cs-kpi-val">263</span>
+                <span class="cs-kpi-sub">July 2026 · Jan–Jun avg: 243</span>
+                <span class="cs-kpi-note">Work RVUs / billing providers</span>
+              </div>
+              <div class="cs-kpi-box">
+                <span class="cs-kpi-lbl">Net collection rate</span>
+                <span class="cs-kpi-val">87.5%</span>
+                <span class="cs-kpi-sub">July 2026 · Jan–Jun avg: 87.1%</span>
+                <span class="cs-kpi-note cs-warn-txt">March: credentialing denials</span>
+              </div>
+              <div class="cs-kpi-box">
+                <span class="cs-kpi-lbl">Days in A/R</span>
+                <span class="cs-kpi-val">43.8</span>
+                <span class="cs-kpi-sub">July 2026 · Jan–Jun avg: 41.4</span>
+                <span class="cs-kpi-note cs-warn-txt">June low, July high: late surgery charges</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Service Date vs Post Date -->
+          <div class="cs-panel" data-cs-panel="1" role="tabpanel" hidden>
+            <div class="cs-panel-head">
+              <span class="cs-slide-kicker">Slide 3 · Two Views of the Same Money</span>
+              <h3 class="cs-panel-title">Activity / Post Dates vs. Service Dates (Jan–Jul 2026)</h3>
+            </div>
+            <div class="cs-dual-charts">
+              <div class="cs-mini-chart">
+                <div class="cs-mc-hdr"><strong>By Service Date</strong><span>Jul: $3.48M chg / $1.75M pmt</span></div>
+                <svg viewBox="0 0 320 175" class="cs-svg" aria-label="Charges and payments by service date">
+                  <line x1="30" y1="20" x2="310" y2="20" stroke="#E2E8F0"/><line x1="30" y1="80" x2="310" y2="80" stroke="#E2E8F0"/><line x1="30" y1="140" x2="310" y2="140" stroke="#E2E8F0"/>
+                  <text x="24" y="24" text-anchor="end" font-size="9" fill="#64748B">$4M</text><text x="24" y="84" text-anchor="end" font-size="9" fill="#64748B">$2M</text><text x="24" y="144" text-anchor="end" font-size="9" fill="#64748B">$0</text>
+                  <!-- Jan..Jul grouped bars -->
+                  <rect x="38" y="40" width="11" height="100" rx="2" fill="#94A3B8"/><rect x="50" y="89" width="11" height="51" rx="2" fill="#2563EB"/>
+                  <rect x="78" y="50" width="11" height="90" rx="2" fill="#94A3B8"/><rect x="90" y="94" width="11" height="46" rx="2" fill="#2563EB"/>
+                  <rect x="118" y="42" width="11" height="98" rx="2" fill="#94A3B8"/><rect x="130" y="92" width="11" height="48" rx="2" fill="#2563EB"/>
+                  <rect x="158" y="44" width="11" height="96" rx="2" fill="#94A3B8"/><rect x="170" y="91" width="11" height="49" rx="2" fill="#2563EB"/>
+                  <rect x="198" y="43" width="11" height="97" rx="2" fill="#94A3B8"/><rect x="210" y="91" width="11" height="49" rx="2" fill="#2563EB"/>
+                  <rect x="238" y="40" width="11" height="100" rx="2" fill="#94A3B8"/><rect x="250" y="89" width="11" height="51" rx="2" fill="#2563EB"/>
+                  <rect x="278" y="36" width="11" height="104" rx="2" fill="#94A3B8"/><rect x="290" y="87" width="11" height="53" rx="2" fill="#2563EB"/>
+                  <text x="49" y="156" text-anchor="middle" font-size="9" fill="#475569">Jan</text><text x="89" y="156" text-anchor="middle" font-size="9" fill="#475569">Feb</text><text x="129" y="156" text-anchor="middle" font-size="9" fill="#475569">Mar</text><text x="169" y="156" text-anchor="middle" font-size="9" fill="#475569">Apr</text><text x="209" y="156" text-anchor="middle" font-size="9" fill="#475569">May</text><text x="249" y="156" text-anchor="middle" font-size="9" fill="#475569">Jun</text><text x="289" y="156" text-anchor="middle" font-size="9" font-weight="700" fill="#2563EB">Jul</text>
+                </svg>
+                <div class="cs-callout-sm ok">July looks strong ($3.48M charged, $1.75M collected).</div>
+              </div>
+              <div class="cs-mini-chart">
+                <div class="cs-mc-hdr"><strong>By Date Posted</strong><span>Jun chg $2.54M · Jul pmt $1.52M</span></div>
+                <svg viewBox="0 0 320 175" class="cs-svg" aria-label="Charges and payments by post date">
+                  <line x1="30" y1="20" x2="310" y2="20" stroke="#E2E8F0"/><line x1="30" y1="80" x2="310" y2="80" stroke="#E2E8F0"/><line x1="30" y1="140" x2="310" y2="140" stroke="#E2E8F0"/>
+                  <text x="24" y="24" text-anchor="end" font-size="9" fill="#64748B">$4M</text><text x="24" y="84" text-anchor="end" font-size="9" fill="#64748B">$2M</text><text x="24" y="144" text-anchor="end" font-size="9" fill="#64748B">$0</text>
+                  <rect x="38" y="39" width="11" height="101" rx="2" fill="#94A3B8"/><rect x="50" y="89" width="11" height="51" rx="2" fill="#2563EB"/>
+                  <rect x="78" y="50" width="11" height="90" rx="2" fill="#94A3B8"/><rect x="90" y="100" width="11" height="40" rx="2" fill="#2563EB"/>
+                  <rect x="118" y="42" width="11" height="98" rx="2" fill="#94A3B8"/><rect x="130" y="93" width="11" height="47" rx="2" fill="#2563EB"/>
+                  <rect x="158" y="45" width="11" height="95" rx="2" fill="#94A3B8"/><rect x="170" y="92" width="11" height="48" rx="2" fill="#2563EB"/>
+                  <rect x="198" y="40" width="11" height="100" rx="2" fill="#94A3B8"/><rect x="210" y="84" width="11" height="56" rx="2" fill="#2563EB"/>
+                  <rect x="238" y="64" width="11" height="76" rx="2" fill="#F59E0B"/><rect x="250" y="91" width="11" height="49" rx="2" fill="#2563EB"/>
+                  <rect x="278" y="25" width="11" height="115" rx="2" fill="#94A3B8"/><rect x="290" y="94" width="11" height="46" rx="2" fill="#D97706"/>
+                  <text x="49" y="156" text-anchor="middle" font-size="9" fill="#475569">Jan</text><text x="89" y="156" text-anchor="middle" font-size="9" fill="#475569">Feb</text><text x="129" y="156" text-anchor="middle" font-size="9" fill="#475569">Mar</text><text x="169" y="156" text-anchor="middle" font-size="9" fill="#475569">Apr</text><text x="209" y="156" text-anchor="middle" font-size="9" fill="#475569">May</text><text x="249" y="156" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">Jun</text><text x="289" y="156" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">Jul</text>
+                </svg>
+                <div class="cs-callout-sm warn">June charges &amp; July payments both dip (40-day surgery charge lag).</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4: Executive Summary -->
+          <div class="cs-panel" data-cs-panel="2" role="tabpanel" hidden>
+            <div class="cs-panel-head">
+              <span class="cs-slide-kicker">Slide 4 · Executive Summary</span>
+              <h3 class="cs-panel-title">Three movements in practice totals, each traced to a single root cause</h3>
+            </div>
+            <div class="cs-summary-stack">
+              <div class="cs-sum-row">
+                <div class="cs-sum-stat alert">83.6%</div>
+                <div class="cs-sum-body">
+                  <strong>March Net Collection Rate</strong> <span>(vs. 87.8% avg in the other 6 months)</span>
+                  <p>Root cause: One surgeon’s lapsed payer enrollment — 76 knee arthroscopy claims (CPT 29881) denied for credentialing.</p>
+                </div>
+              </div>
+              <div class="cs-sum-row">
+                <div class="cs-sum-stat alert">-$359k</div>
+                <div class="cs-sum-body">
+                  <strong>July Payments vs. May</strong> <span>($1.52M vs. $1.88M)</span>
+                  <p>Root cause: A month of surgery-center charges entered ~40 days late (June charges posted in July, so their payments slipped too).</p>
+                </div>
+              </div>
+              <div class="cs-sum-row">
+                <div class="cs-sum-stat pos">+$954k</div>
+                <div class="cs-sum-body">
+                  <strong>Charges, Jan–Jul 2026 vs. 2025</strong> <span>($22.82M vs. $21.87M)</span>
+                  <p>Root cause: One physician’s care team grew $1.22M, more than the whole practice.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 5: The Practice View -->
+          <div class="cs-panel" data-cs-panel="3" role="tabpanel" hidden>
+            <div class="cs-panel-head">
+              <span class="cs-slide-kicker">Slide 5 · The Practice View</span>
+              <h3 class="cs-panel-title">Monthly charges ($3.01M–$3.48M) &amp; Net Collection Rate (83.6% dip in March)</h3>
+            </div>
+            <svg viewBox="0 0 560 230" class="cs-svg" aria-label="Practice monthly charges and net collection rate">
+              <line x1="48" y1="30" x2="520" y2="30" stroke="#E2E8F0"/><line x1="48" y1="90" x2="520" y2="90" stroke="#E2E8F0"/><line x1="48" y1="150" x2="520" y2="150" stroke="#E2E8F0"/><line x1="48" y1="195" x2="520" y2="195" stroke="#E2E8F0"/>
+              <text x="40" y="34" text-anchor="end" font-size="10" fill="#64748B">$3.6M</text><text x="40" y="94" text-anchor="end" font-size="10" fill="#64748B">$2.4M</text><text x="40" y="154" text-anchor="end" font-size="10" fill="#64748B">$1.2M</text>
+              <!-- Bars for charges -->
+              <rect x="65" y="42" width="36" height="153" rx="4" fill="#CBD5E1"/>
+              <rect x="130" y="57" width="36" height="138" rx="4" fill="#CBD5E1"/>
+              <rect x="195" y="45" width="36" height="150" rx="4" fill="#FDE68A" stroke="#D97706"/>
+              <rect x="260" y="49" width="36" height="146" rx="4" fill="#CBD5E1"/>
+              <rect x="325" y="47" width="36" height="148" rx="4" fill="#CBD5E1"/>
+              <rect x="390" y="42" width="36" height="153" rx="4" fill="#CBD5E1"/>
+              <rect x="455" y="36" width="36" height="159" rx="4" fill="#CBD5E1"/>
+              <!-- Net Collection Rate Line -->
+              <polyline fill="none" stroke="#2563EB" stroke-width="3" points="83,56 148,58 213,82 278,50 343,51 408,53 473,56"/>
+              <circle cx="83" cy="56" r="4" fill="#2563EB"/><circle cx="148" cy="58" r="4" fill="#2563EB"/><circle cx="213" cy="82" r="6" fill="#D97706" stroke="#fff" stroke-width="2"/><circle cx="278" cy="50" r="4" fill="#2563EB"/><circle cx="343" cy="51" r="4" fill="#2563EB"/><circle cx="408" cy="53" r="4" fill="#2563EB"/><circle cx="473" cy="56" r="4" fill="#2563EB"/>
+              <text x="83" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB">87.4%</text>
+              <text x="148" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB">87.1%</text>
+              <rect x="177" y="90" width="72" height="20" rx="5" fill="#D97706"/><text x="213" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Mar: 83.6%</text>
+              <text x="278" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB">88.4%</text>
+              <text x="343" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB">88.4%</text>
+              <text x="408" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB">88.0%</text>
+              <text x="473" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB">87.5%</text>
+              <text x="83" y="214" text-anchor="middle" font-size="11" fill="#374151">Jan</text><text x="148" y="214" text-anchor="middle" font-size="11" fill="#374151">Feb</text><text x="213" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#D97706">Mar</text><text x="278" y="214" text-anchor="middle" font-size="11" fill="#374151">Apr</text><text x="343" y="214" text-anchor="middle" font-size="11" fill="#374151">May</text><text x="408" y="214" text-anchor="middle" font-size="11" fill="#374151">Jun</text><text x="473" y="214" text-anchor="middle" font-size="11" fill="#374151">Jul</text>
+            </svg>
+            <div class="cs-callout-sm warn">March non-contractual write-offs reached $316k (vs. $212k–$244k around it). At practice level, nothing says why.</div>
+          </div>
+
+          <!-- Slide 6: Drill 1 Department -->
+          <div class="cs-panel" data-cs-panel="4" role="tabpanel" hidden>
+            <div class="cs-panel-head">
+              <span class="cs-slide-kicker">Slide 6 · Drill 1 · Department</span>
+              <h3 class="cs-panel-title">Net collection rate by department, March 2026 services</h3>
+            </div>
+            <svg viewBox="0 0 560 235" class="cs-svg" aria-label="Department net collection rate in March 2026">
+              <!-- Horizontal bars -->
+              <text x="145" y="26" text-anchor="end" font-size="11" font-weight="700" fill="#D97706">Surgery Center (POS 24)</text>
+              <rect x="155" y="14" width="230" height="16" rx="4" fill="#D97706"/><text x="392" y="26" font-size="11" font-weight="700" fill="#D97706">69.7%</text>
+              <text x="145" y="54" text-anchor="end" font-size="11" fill="#374151">Sports Medicine</text>
+              <rect x="155" y="42" width="277" height="16" rx="4" fill="#94A3B8"/><text x="439" y="54" font-size="11" font-weight="600" fill="#475569">84.0%</text>
+              <text x="145" y="82" text-anchor="end" font-size="11" fill="#374151">Cardiology</text>
+              <rect x="155" y="70" width="281" height="16" rx="4" fill="#94A3B8"/><text x="443" y="82" font-size="11" font-weight="600" fill="#475569">85.0%</text>
+              <text x="145" y="110" text-anchor="end" font-size="11" fill="#374151">Family Medicine South</text>
+              <rect x="155" y="98" width="285" height="16" rx="4" fill="#94A3B8"/><text x="447" y="110" font-size="11" font-weight="600" fill="#475569">86.4%</text>
+              <text x="145" y="138" text-anchor="end" font-size="11" fill="#374151">Orthopedics</text>
+              <rect x="155" y="126" width="288" height="16" rx="4" fill="#94A3B8"/><text x="450" y="138" font-size="11" font-weight="600" fill="#475569">87.4%</text>
+              <text x="145" y="166" text-anchor="end" font-size="11" fill="#374151">Internal Medicine</text>
+              <rect x="155" y="154" width="291" height="16" rx="4" fill="#2563EB"/><text x="453" y="166" font-size="11" font-weight="600" fill="#2563EB">88.3%</text>
+              <text x="145" y="194" text-anchor="end" font-size="11" fill="#374151">Pediatrics</text>
+              <rect x="155" y="182" width="297" height="16" rx="4" fill="#2563EB"/><text x="459" y="194" font-size="11" font-weight="600" fill="#2563EB">89.9%</text>
+              <text x="145" y="222" text-anchor="end" font-size="11" fill="#374151">Imaging North</text>
+              <rect x="155" y="210" width="304" height="16" rx="4" fill="#2563EB"/><text x="466" y="222" font-size="11" font-weight="600" fill="#2563EB">92.2%</text>
+            </svg>
+            <div class="cs-callout-sm warn">Surgery Center carries ~25% of March charges ($741k), pulling the practice total down. Every other department: 84%–92%.</div>
+          </div>
+
+          <!-- Slide 7: Drill 2 Provider -->
+          <div class="cs-panel" data-cs-panel="5" role="tabpanel" hidden>
+            <div class="cs-panel-head">
+              <span class="cs-slide-kicker">Slide 7 · Drill 2 · Provider (POS 24)</span>
+              <h3 class="cs-panel-title">Dr. Kai Rourke (17.2% in March) vs. Peer Surgeons</h3>
+            </div>
+            <svg viewBox="0 0 560 230" class="cs-svg" aria-label="Surgery center net collection rate by surgeon">
+              <line x1="48" y1="24" x2="525" y2="24" stroke="#E2E8F0"/><line x1="48" y1="68" x2="525" y2="68" stroke="#E2E8F0"/><line x1="48" y1="112" x2="525" y2="112" stroke="#E2E8F0"/><line x1="48" y1="156" x2="525" y2="156" stroke="#E2E8F0"/><line x1="48" y1="200" x2="525" y2="200" stroke="#E2E8F0"/>
+              <text x="40" y="28" text-anchor="end" font-size="10" fill="#64748B">100%</text><text x="40" y="72" text-anchor="end" font-size="10" fill="#64748B">75%</text><text x="40" y="116" text-anchor="end" font-size="10" fill="#64748B">50%</text><text x="40" y="160" text-anchor="end" font-size="10" fill="#64748B">25%</text><text x="40" y="204" text-anchor="end" font-size="10" fill="#64748B">0%</text>
+              <!-- Peer lines -->
+              <polyline fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4,3" points="75,37 148,63 221,25 294,38 367,39 440,50 513,44"/>
+              <polyline fill="none" stroke="#94A3B8" stroke-width="2" points="75,51 148,41 221,28 294,42 367,43 440,47 513,37"/>
+              <!-- Dr. Kai Rourke -->
+              <polyline fill="none" stroke="#2563EB" stroke-width="3.5" points="75,42 148,36 221,170 294,38 367,44 440,37 513,48"/>
+              <circle cx="75" cy="42" r="4.5" fill="#2563EB"/><circle cx="148" cy="36" r="4.5" fill="#2563EB"/><circle cx="221" cy="170" r="6.5" fill="#D97706" stroke="#fff" stroke-width="2"/><circle cx="294" cy="38" r="4.5" fill="#2563EB"/><circle cx="367" cy="44" r="4.5" fill="#2563EB"/><circle cx="440" cy="37" r="4.5" fill="#2563EB"/><circle cx="513" cy="48" r="4.5" fill="#2563EB"/>
+              <text x="148" y="26" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB">93.4%</text>
+              <rect x="179" y="136" width="84" height="22" rx="5" fill="#D97706"/><text x="221" y="151" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Mar: 17.2%</text>
+              <text x="294" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB">91.9%</text>
+              <text x="75" y="218" text-anchor="middle" font-size="11" fill="#374151">Jan</text><text x="148" y="218" text-anchor="middle" font-size="11" fill="#374151">Feb</text><text x="221" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#D97706">Mar</text><text x="294" y="218" text-anchor="middle" font-size="11" fill="#374151">Apr</text><text x="367" y="218" text-anchor="middle" font-size="11" fill="#374151">May</text><text x="440" y="218" text-anchor="middle" font-size="11" fill="#374151">Jun</text><text x="513" y="218" text-anchor="middle" font-size="11" fill="#374151">Jul</text>
+            </svg>
+            <div class="cs-callout-sm ok">Dr. Baker (99.7%), Dr. Calloway (99.4%), and Dr. Walker (97.8%) collected normally in the same building.</div>
+          </div>
+
+          <!-- Slide 8: Drill 3 Denial Reason -->
+          <div class="cs-panel" data-cs-panel="6" role="tabpanel" hidden>
+            <div class="cs-panel-head">
+              <span class="cs-slide-kicker">Slide 8 · Drill 3 · Denial Reason (CARC B7 / 8)</span>
+              <h3 class="cs-panel-title">Credentialing denials doubled in March (160 total · 77 Surgery Center)</h3>
+            </div>
+            <svg viewBox="0 0 560 225" class="cs-svg" aria-label="Claims with a credentialing denial by service month">
+              <line x1="48" y1="28" x2="520" y2="28" stroke="#E2E8F0"/><line x1="48" y1="108" x2="520" y2="108" stroke="#E2E8F0"/><line x1="48" y1="188" x2="520" y2="188" stroke="#E2E8F0"/>
+              <text x="40" y="32" text-anchor="end" font-size="10" fill="#64748B">160</text><text x="40" y="112" text-anchor="end" font-size="10" fill="#64748B">80</text><text x="40" y="192" text-anchor="end" font-size="10" fill="#64748B">0</text>
+              <!-- Stacked bars: Gray bottom (other depts), Blue/Amber top (Surgery Center) -->
+              <rect x="65" y="96" width="38" height="92" fill="#CBD5E1"/><rect x="65" y="93" width="38" height="3" fill="#2563EB"/><text x="84" y="86" text-anchor="middle" font-size="10" fill="#475569">95</text>
+              <rect x="130" y="120" width="38" height="68" fill="#CBD5E1"/><rect x="130" y="113" width="38" height="7" fill="#2563EB"/><text x="149" y="106" text-anchor="middle" font-size="10" fill="#475569">75</text>
+              <rect x="195" y="105" width="38" height="83" fill="#94A3B8"/><rect x="195" y="28" width="38" height="77" fill="#D97706"/><text x="214" y="21" text-anchor="middle" font-size="11" font-weight="700" fill="#D97706">160 (77 POS 24)</text>
+              <rect x="260" y="116" width="38" height="72" fill="#CBD5E1"/><rect x="260" y="111" width="38" height="5" fill="#2563EB"/><text x="279" y="104" text-anchor="middle" font-size="10" fill="#475569">77</text>
+              <rect x="325" y="111" width="38" height="77" fill="#CBD5E1"/><rect x="325" y="107" width="38" height="4" fill="#2563EB"/><text x="344" y="100" text-anchor="middle" font-size="10" fill="#475569">81</text>
+              <rect x="390" y="106" width="38" height="82" fill="#CBD5E1"/><rect x="390" y="99" width="38" height="7" fill="#2563EB"/><text x="409" y="92" text-anchor="middle" font-size="10" fill="#475569">89</text>
+              <rect x="455" y="113" width="38" height="75" fill="#CBD5E1"/><rect x="455" y="111" width="38" height="2" fill="#2563EB"/><text x="474" y="104" text-anchor="middle" font-size="10" fill="#475569">77</text>
+              <text x="84" y="206" text-anchor="middle" font-size="11" fill="#374151">Jan</text><text x="149" y="206" text-anchor="middle" font-size="11" fill="#374151">Feb</text><text x="214" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#D97706">Mar</text><text x="279" y="206" text-anchor="middle" font-size="11" fill="#374151">Apr</text><text x="344" y="206" text-anchor="middle" font-size="11" fill="#374151">May</text><text x="409" y="206" text-anchor="middle" font-size="11" fill="#374151">Jun</text><text x="474" y="206" text-anchor="middle" font-size="11" fill="#374151">Jul</text>
+            </svg>
+            <div class="cs-callout-sm warn">76 of the 77 Surgery Center credentialing denials in March were Dr. Kai Rourke’s claims.</div>
+          </div>
+
+          <!-- Slide 9: Drill 4 Procedure & Payer -->
+          <div class="cs-panel" data-cs-panel="7" role="tabpanel" hidden>
+            <div class="cs-panel-head">
+              <span class="cs-slide-kicker">Slide 9 · Drill 4 · Procedure &amp; Payer</span>
+              <h3 class="cs-panel-title">CPT 29881 denied by 10 payers ($141k) — CO-B7 (41) &amp; CO-8 (35)</h3>
+            </div>
+            <div class="cs-cpt-split">
+              <div class="cs-cpt-card">
+                <strong>Dr. Rourke’s March Claims by CPT</strong>
+                <div class="cs-stat-line"><span>CPT 29881 (Knee arthroscopy)</span><span class="cs-warn-txt"><strong>76 / 77 denied (98.7%)</strong></span></div>
+                <div class="cs-stat-line"><span>CPT 29880 (Knee arthroscopy)</span><span><strong>0 / 9 denied (0%)</strong></span></div>
+                <div class="cs-stat-line"><span>Denial Codes</span><span><strong>CO-B7 (41) · CO-8 (35)</strong></span></div>
+                <div class="cs-stat-line"><span>Denied Charges</span><span><strong>$141,000</strong></span></div>
+              </div>
+              <div class="cs-cpt-card">
+                <strong>Top Payers Denying CPT 29881 (10 Payers)</strong>
+                <div class="cs-payer-bars">
+                  <div><span>Medicare Part B</span><b>15</b></div>
+                  <div><span>UHC Choice Plus</span><b>14</b></div>
+                  <div><span>Cigna Open Access Plus</span><b>11</b></div>
+                  <div><span>Illinois Medicaid</span><b>9</b></div>
+                  <div><span>Tricare East / BCBS IL / Others (6)</span><b>28</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="cs-callout-sm ok">Action: Confirm enrollment for CPT 29881, request retro-effective dates, and appeal.</div>
+          </div>
         </div>
       </div>
-      
+
+      <!-- Right: Concise Narrative Breakdown & Slide 17 Reference -->
       <div class="case-content-side">
         <div class="eyebrow-badge">
           <span class="badge-dot"></span>
@@ -482,26 +741,31 @@
         <p class="case-lead">Lakeshore Multispecialty Group’s revenue cycle, January to July 2026: three movements in practice totals, each traced to a single root cause.</p>
         
         <article class="study-details">
-          <p class="study-title">Executive Summary &amp; Drill-Downs (Slides 4–9)</p>
+          <p class="study-title">Complete Drill-Down Story (Slides 2–9)</p>
           <dl class="study-dl">
             <div>
-              <dt>Summary (Slide 4)</dt>
-              <dd>83.6% March net collection rate (vs. 87.8% avg); -$359k July payments vs. May ($1.52M vs. $1.88M); +$954k Jan–Jul charges YoY ($22.82M vs. $21.87M).</dd>
+              <dt>KPIs &amp; Dates (Slides 2–3)</dt>
+              <dd>146 visits/provider, 263 wRVUs/provider, 87.5% net collection rate, and 43.8 days in A/R — contrasting Service Date vs. Post Date views.</dd>
             </div>
             <div>
-              <dt>Practice &amp; Dept (Slides 5–6)</dt>
-              <dd>March non-contractual write-offs hit $316k (vs. $212k–$244k). Drilling by department isolated the drop to Surgery Center (POS 24) at 69.7%, while other departments held at 84%–92%.</dd>
+              <dt>Summary &amp; Practice (Slides 4–5)</dt>
+              <dd>March net collection rate dipped to 83.6% (vs. 87.8% avg) with $316k non-contractual write-offs; July payments fell -$359k; Jan–Jul charges grew +$954k YoY.</dd>
             </div>
             <div>
-              <dt>Provider Drill (Slide 7)</dt>
-              <dd>Within the Surgery Center, Dr. Kai Rourke collected 17.2% in March (93.4% Feb, 91.9% Apr), while the other three surgeons in the same building collected normally.</dd>
+              <dt>Dept &amp; Provider (Slides 6–7)</dt>
+              <dd>Surgery Center (POS 24) dropped to 69.7% (vs. 84%–92% peers), isolated to Dr. Kai Rourke at 17.2% in March while 3 peer surgeons collected normally.</dd>
             </div>
             <div>
-              <dt>Denial &amp; CPT (Slides 8–9)</dt>
-              <dd>76 of Dr. Rourke’s 77 claims for CPT 29881 (knee arthroscopy) were denied for credentialing (CO-B7 / CO-8) across 10 payers ($141k denied) due to lapsed enrollment on date of service.</dd>
+              <dt>Denials &amp; CPT (Slides 8–9)</dt>
+              <dd>76 of Dr. Rourke’s 77 CPT 29881 claims were denied for credentialing (CO-B7 / CO-8) across 10 payers ($141k denied) due to lapsed enrollment on date of service.</dd>
             </div>
           </dl>
         </article>
+
+        <div class="cs-slide17-note">
+          Built directly from BFD Analytics’ standard athenahealth Data View Query Packages (Financials, Supporting KPIs, and Patient Panel — Slide 17).
+          <a href="#services" class="cs-pkg-link">View Query Packages &darr;</a>
+        </div>
         
         <div class="case-cta-wrap">
           <a class="btn-primary" href="#contact">Ask about a project like this</a>
