@@ -73,7 +73,7 @@ document.querySelectorAll('[data-interest]').forEach(a => a.addEventListener('cl
       if (on) p.removeAttribute('hidden');
       else p.setAttribute('hidden', '');
     });
-    if (counter) counter.textContent = `Slide ${current + 2} of 9`;
+    if (counter) counter.textContent = `${current + 1} of ${total}`;
   }
 
   tabs.forEach((t, i) => t.addEventListener('click', () => showSlide(i)));
